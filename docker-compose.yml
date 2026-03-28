@@ -1,9 +1,50 @@
 version: '3.8'
 
 services:
+  # ---------------------------------------------------------------------------
+  # PostgreSQL — Base de datos propia (reemplaza Airtable)
+  # ---------------------------------------------------------------------------
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: astromatic
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      POSTGRES_DB: astromatic
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./src/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U astromatic -d astromatic"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ---------------------------------------------------------------------------
+  # Content Engine — Microservicio de generación de contenido (reemplaza Make.com)
+  # ---------------------------------------------------------------------------
+  content-engine:
+    build: .
+    command: npx tsx src/modules/content-engine/server.ts
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------------------
+  # Astromatic — Motor de renderizado y publicación
+  # ---------------------------------------------------------------------------
   astromatic:
     build: .
+    command: npx tsx src/main.ts
     env_file: .env
     volumes:
       - ./out:/app/out
+    depends_on:
+      db:
+        condition: service_healthy
     restart: unless-stopped
+
+volumes:
+  pgdata:
