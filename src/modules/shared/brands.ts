@@ -17,10 +17,6 @@ export interface BrandConfig {
   igUserId: string | undefined;
   r2Folder: string;
   assets: BrandAssets;
-  tables: {
-    t1: string | undefined;
-    t2: string | undefined;
-  };
 }
 
 export const SHARED_ASSETS: BrandAssets = {
@@ -73,10 +69,6 @@ export const BRANDS: Record<string, BrandConfig> = {
     igUserId: env.IG_USER_ID,
     r2Folder: "AstrologiaFamiliar",
     assets: SHARED_ASSETS,
-    tables: {
-      t1: env.AIRTABLE_ASFA_T1_TABLE_ID,
-      t2: env.AIRTABLE_ASFA_T2_TABLE_ID,
-    },
   },
   mafa: {
     id: "mafa",
@@ -84,10 +76,6 @@ export const BRANDS: Record<string, BrandConfig> = {
     igUserId: env.IG_MAFA_USER_ID,
     r2Folder: "ManualFamiliar",
     assets: SHARED_ASSETS,
-    tables: {
-      t1: env.AIRTABLE_MAFA_T1_TABLE_ID,
-      t2: env.AIRTABLE_MAFA_T2_TABLE_ID,
-    },
   },
 };
 

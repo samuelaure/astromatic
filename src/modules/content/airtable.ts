@@ -1,8 +1,19 @@
+/**
+ * @deprecated REPLACED BY content/postgres.ts (feat/postgres-migration)
+ * This file is kept for reference and for the Airtable → PostgreSQL data
+ * migration script. Do NOT import from this module in new code.
+ * Safe to delete after data cutover is confirmed.
+ */
 import axios from "axios";
-import { env } from "../shared/config.ts";
 import logger from "../shared/logger.ts";
 import { withRetry } from "../shared/retry.ts";
 import { ContentFetchError } from "../shared/errors.ts";
+
+// Read Airtable credentials directly from process.env.
+// These are NOT in the new typed env schema — this file is deprecated
+// and only used by the Airtable → PostgreSQL migration script.
+const AIRTABLE_BASE_ID = process.env["AIRTABLE_BASE_ID"] ?? "";
+const AIRTABLE_TOKEN = process.env["AIRTABLE_TOKEN"] ?? "";
 
 const AIRTABLE_API_URL = "https://api.airtable.com/v0";
 
@@ -19,14 +30,14 @@ export async function fetchApprovedRecord(
   templateId: string,
   tableId: string,
 ): Promise<AirtablePayload | null> {
-  const url = `${AIRTABLE_API_URL}/${env.AIRTABLE_BASE_ID}/${tableId}`;
+  const url = `${AIRTABLE_API_URL}/${AIRTABLE_BASE_ID}/${tableId}`;
 
   return withRetry(async () => {
     try {
       logger.info({ templateId }, "Fetching approved records from Airtable...");
       const response = await axios.get(url, {
         headers: {
-          Authorization: `Bearer ${env.AIRTABLE_TOKEN}`,
+          Authorization: `Bearer ${AIRTABLE_TOKEN}`,
         },
         params: {
           filterByFormula: "{status} = 'Approved'",
@@ -88,7 +99,7 @@ export async function updateRecordToProcessed(
   recordId: string,
   tableId: string,
 ): Promise<void> {
-  const url = `${AIRTABLE_API_URL}/${env.AIRTABLE_BASE_ID}/${tableId}`;
+  const url = `${AIRTABLE_API_URL}/${AIRTABLE_BASE_ID}/${tableId}`;
 
   return withRetry(async () => {
     try {
@@ -110,7 +121,7 @@ export async function updateRecordToProcessed(
         },
         {
           headers: {
-            Authorization: `Bearer ${env.AIRTABLE_TOKEN}`,
+            Authorization: `Bearer ${AIRTABLE_TOKEN}`,
             "Content-Type": "application/json",
           },
           timeout: 10000,

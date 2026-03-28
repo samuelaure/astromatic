@@ -4,6 +4,9 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const envSchema = z.object({
+  // PostgreSQL (replaces Airtable)
+  DATABASE_URL: z.string().url(),
+
   // Cloudflare R2 (S3 Compatible)
   R2_ACCESS_KEY_ID: z.string(),
   R2_SECRET_ACCESS_KEY: z.string(),
@@ -11,23 +14,12 @@ const envSchema = z.object({
   R2_BUCKET_NAME: z.string(),
   R2_PUBLIC_URL: z.string().url(),
 
-  // Airtable
-  AIRTABLE_TOKEN: z.string(),
-  AIRTABLE_BASE_ID: z
-    .preprocess((val) => (val === "" ? undefined : val), z.string())
-    .default("appEVPrTtF1XyAQ4h"),
-  AIRTABLE_ASFA_T1_TABLE_ID: z
-    .preprocess((val) => (val === "" ? undefined : val), z.string())
-    .default("tblC7lVTkY0ftzNoS"),
-  AIRTABLE_ASFA_T2_TABLE_ID: z
-    .preprocess((val) => (val === "" ? undefined : val), z.string())
-    .default("tblkTYpwfm3aLzKER"),
-  AIRTABLE_MAFA_T1_TABLE_ID: z
-    .preprocess((val) => (val === "" ? undefined : val), z.string())
-    .default("tbl5Pry2tfD6ducvM"),
-  AIRTABLE_MAFA_T2_TABLE_ID: z
-    .preprocess((val) => (val === "" ? undefined : val), z.string())
-    .default("tblWyzOMj8VeCD1Qi"),
+  // OpenAI (used by content-engine)
+  OPENAI_API_KEY: z.string(),
+  OPENAI_ASSISTANT_ID: z.string(),
+
+  // Content Engine — internal API authentication
+  API_SECRET: z.string(),
 
   // Instagram
   IG_TOKEN: z.string(),

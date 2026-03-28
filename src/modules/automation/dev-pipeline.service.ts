@@ -3,7 +3,7 @@ import {
   type PipelineConfig,
   type PipelineAssets,
 } from "./pipeline.service.ts";
-import { type AirtablePayload } from "../content/airtable.ts";
+import { type ContentPayload } from "../content/postgres.ts";
 import logger from "../shared/logger.ts";
 
 export class DevPipelineService extends PipelineService {
@@ -30,7 +30,7 @@ export class DevPipelineService extends PipelineService {
 
       logger.info("✅ Render complete! Check out/video.mp4 (locally)");
       logger.info(
-        "ℹ️ Distribution and Airtable updates were skipped in DEV MODE.",
+        "ℹ️ Distribution and database updates were skipped in DEV MODE.",
       );
     } catch (error: unknown) {
       logger.error({ err: error }, "Test render failed");
@@ -39,7 +39,7 @@ export class DevPipelineService extends PipelineService {
   }
 
   protected async renderOnly(
-    payload: AirtablePayload,
+    payload: ContentPayload,
     assets: PipelineAssets,
   ): Promise<void> {
     const { bundle } = await import("@remotion/bundler");

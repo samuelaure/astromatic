@@ -5,8 +5,8 @@ import { renderMedia, selectComposition } from "@remotion/renderer";
 import {
   fetchApprovedRecord,
   updateRecordToProcessed,
-  type AirtablePayload,
-} from "../content/airtable.ts";
+  type ContentPayload,
+} from "../content/postgres.ts";
 import { uploadToR2 } from "../storage/r2.ts";
 import { publishToInstagram } from "../distribution/instagram.ts";
 import { notifyTelegram } from "../monitoring/telegram.ts";
@@ -19,7 +19,6 @@ import { BrandConfig, getBrandFromTemplateId } from "../shared/brands.ts";
 
 export interface PipelineConfig {
   templateId: string;
-  tableId: string;
 }
 
 export interface PipelineAssets {
@@ -79,7 +78,7 @@ export class PipelineService {
       logger.info({ postLink }, "Published to Instagram successfully.");
 
       // 6. Finalize
-      await updateRecordToProcessed(payload.id, this.config.tableId);
+      await updateRecordToProcessed(payload.id);
       await this.sendSuccessNotification(payload, assets, postLink);
 
       logger.info("✅ Automation cycle finished successfully.");
@@ -88,11 +87,8 @@ export class PipelineService {
     }
   }
 
-  protected async fetchContent(): Promise<AirtablePayload | null> {
-    const payload = await fetchApprovedRecord(
-      this.config.templateId,
-      this.config.tableId,
-    );
+  protected async fetchContent(): Promise<ContentPayload | null> {
+    const payload = await fetchApprovedRecord(this.config.templateId);
 
     if (!payload) {
       logger.info(
@@ -100,7 +96,7 @@ export class PipelineService {
         "Nothing to process. Exiting.",
       );
       await notifyTelegram(
-        `⚠️ <b>Astromatic:</b> No approved records found in Airtable for <b>${this.config.templateId}</b> today.`,
+        `⚠️ <b>Astromatic:</b> No approved records found in PostgreSQL for <b>${this.config.templateId}</b> today.`,
       );
       return null;
     }
@@ -169,7 +165,7 @@ export class PipelineService {
   }
 
   protected async renderAndUpload(
-    payload: AirtablePayload,
+    payload: ContentPayload,
     assets: PipelineAssets,
   ): Promise<string> {
     logger.info("Bundling and selecting composition...");
@@ -213,7 +209,7 @@ export class PipelineService {
   }
 
   protected async sendSuccessNotification(
-    _payload: AirtablePayload,
+    _payload: ContentPayload,
     assets: PipelineAssets,
     postLink: string,
   ): Promise<void> {
