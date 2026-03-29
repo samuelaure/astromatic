@@ -19,6 +19,8 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    ports:
+      - "5440:5432"
 
   # ---------------------------------------------------------------------------
   # Content Engine — Microservicio de generación de contenido (reemplaza Make.com)
