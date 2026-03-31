@@ -32,9 +32,10 @@ const client = new OpenAI({
   apiKey: process.env["OPENAI_API_KEY"] ?? "",
 });
 
-const ASSISTANT_ID = process.env["OPENAI_ASSISTANT_ID"] ?? "";
-
-async function sendMessage(userMessage: string): Promise<string> {
+async function sendMessage(
+  userMessage: string,
+  assistantId: string,
+): Promise<string> {
   // Create a fresh thread per call (stateless, same as Make.com behaviour)
   const thread = await client.beta.threads.create();
 
@@ -44,7 +45,7 @@ async function sendMessage(userMessage: string): Promise<string> {
   });
 
   const run = await client.beta.threads.runs.createAndPoll(thread.id, {
-    assistant_id: ASSISTANT_ID,
+    assistant_id: assistantId,
   });
 
   if (run.status !== "completed") {
@@ -76,9 +77,10 @@ async function sendMessage(userMessage: string): Promise<string> {
  */
 export async function generateContentT1(
   hookText: string,
+  assistantId: string,
 ): Promise<GeneratedContentT1> {
   logger.info("[openai] Generating T1 content...");
-  const raw = await sendMessage(PROMPT_T1(hookText));
+  const raw = await sendMessage(PROMPT_T1(hookText), assistantId);
 
   // Split on "---" separator (same as Make.com split/get logic)
   const parts = raw.split("---").map((s) => s.trim());
@@ -103,9 +105,10 @@ export async function generateContentT1(
  */
 export async function generateContentT2(
   hookText: string,
+  assistantId: string,
 ): Promise<GeneratedContentT2> {
   logger.info("[openai] Generating T2 content...");
-  const raw = await sendMessage(PROMPT_T2(hookText));
+  const raw = await sendMessage(PROMPT_T2(hookText), assistantId);
 
   const parts = raw.split("---").map((s) => s.trim());
 
@@ -125,9 +128,9 @@ export async function generateContentT2(
 /**
  * Sends the PROMPT_HOOKS to the assistant and returns an array of 10 idea strings.
  */
-export async function generateHooks(): Promise<string[]> {
+export async function generateHooks(assistantId: string): Promise<string[]> {
   logger.info("[openai] Generating new hooks...");
-  const raw = await sendMessage(PROMPT_HOOKS);
+  const raw = await sendMessage(PROMPT_HOOKS, assistantId);
 
   const ideas = raw
     .split("---")
