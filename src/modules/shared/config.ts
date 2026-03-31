@@ -17,6 +17,7 @@ const envSchema = z.object({
   // OpenAI (used by content-engine)
   OPENAI_API_KEY: z.string(),
   OPENAI_ASSISTANT_ID: z.string(),
+  OPENAI_MAFA_ASSISTANT_ID: z.string(),
 
   // Content Engine — internal API authentication
   API_SECRET: z.string(),
