@@ -1,3 +1,4 @@
+import { env } from "../shared/config.ts";
 import logger from "../shared/logger.ts";
 import {
   findApprovedHook,
@@ -14,9 +15,18 @@ import {
 
 export type Brand = "asfa" | "mafa";
 
-const ACCOUNT_MAP: Record<Brand, HookAccount> = {
-  asfa: "@AstrologiaFamiliar",
-  mafa: "@ManualFamiliar",
+const ACCOUNT_MAP: Record<
+  Brand,
+  { account: HookAccount; assistantId: string }
+> = {
+  asfa: {
+    account: "@AstrologiaFamiliar",
+    assistantId: env.OPENAI_ASSISTANT_ID,
+  },
+  mafa: {
+    account: "@ManualFamiliar",
+    assistantId: env.OPENAI_MAFA_ASSISTANT_ID,
+  },
 };
 
 /**
@@ -33,7 +43,7 @@ const ACCOUNT_MAP: Record<Brand, HookAccount> = {
  *         → Mark the hook as processed.
  */
 export async function generateContent(brand: Brand): Promise<void> {
-  const account = ACCOUNT_MAP[brand];
+  const { account, assistantId } = ACCOUNT_MAP[brand];
 
   logger.info({ brand, account }, "[generator] Starting generation cycle...");
 
@@ -46,7 +56,7 @@ export async function generateContent(brand: Brand): Promise<void> {
       "[generator] No approved hooks found. Generating new ideas...",
     );
 
-    const ideas = await generateHooks();
+    const ideas = await generateHooks(assistantId);
     await bulkInsertHooks(ideas, account, brand);
 
     logger.info(
@@ -63,7 +73,7 @@ export async function generateContent(brand: Brand): Promise<void> {
 
   // ----- Branch: con Hook — T1 -----
   if (hook.template.endsWith("-t1")) {
-    const content = await generateContentT1(hook.text);
+    const content = await generateContentT1(hook.text, assistantId);
 
     await createContentItem({
       hookId: hook.id,
@@ -78,7 +88,7 @@ export async function generateContent(brand: Brand): Promise<void> {
 
   // ----- Branch: con Hook — T2 -----
   if (hook.template.endsWith("-t2")) {
-    const content = await generateContentT2(hook.text);
+    const content = await generateContentT2(hook.text, assistantId);
 
     await createContentItem({
       hookId: hook.id,
