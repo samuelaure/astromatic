@@ -1,13 +1,14 @@
-# 🌌 Astromatic: Content Engine (Deprecated)
+# 🌌 Astromatic (DEPRECATED & ABSORBED BY flownaŭ)
+
+> [!WARNING]
+> **This repository is DEPRECATED and has been absorbed by [flownaŭ](https://github.com/SamuelAure/flownau).**  
+> All core capabilities, including programatic video rendering and Instagram publishing, now reside in the unified naŭ Platform content engine.
 
 [![Status](https://img.shields.io/badge/status-deprecated-red)]()
 [![Type](https://img.shields.io/badge/architecture-modular_monolith-blue)]()
 [![Stack](https://img.shields.io/badge/stack-TS%20|%20Node%20|%20Remotion-green)]()
 
 An automated video generation and distribution platform for **Astrología Familiar**. This system renders personalized astrological content using **Remotion** and publishes it to social media via the **Instagram Graph API**.
-
-> [!CAUTION]
-> This project is now in **Maintenance Mode**. For final documentation on state and rationale, see [DEPRECATION.md](./DEPRECATION.md).
 
 ---
 
