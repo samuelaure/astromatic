@@ -14,11 +14,6 @@ on:
           - asfa-t2
           - mafa-t1
           - mafa-t2
-  schedule:
-    - cron: '0 8 * * *'  # Runs at 9:00 AM CET (MAFA T1)
-    - cron: '0 10 * * *' # Runs at 11:00 AM CET (ASFA T1)
-    - cron: '0 15 * * *' # Runs at 16:00 PM CET (MAFA T2)
-    - cron: '0 17 * * *' # Runs at 18:00 PM CET (ASFA T2)
 
 env:
   # Shared Secrets for all jobs
