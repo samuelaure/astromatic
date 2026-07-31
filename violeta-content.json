@@ -1,0 +1,80 @@
+{
+  "videos": [
+    {
+      "id": "violeta-001-marco-legal",
+      "title": "¿Es ilegal el homeschooling en España?",
+      "template": "asfa-t1",
+      "sequences": {
+        "hook": "¿Es ilegal el homeschooling en España?",
+        "problem": "Existe una paradoja: la escolarización es obligatoria, pero no es delito. La Sentencia TC 133/2010 lo reconoce.",
+        "solution": "La jurisprudencia ampara la libertad de enseñanza si documentas responsablemente todo el proceso educativo.",
+        "cta": "Descarga nuestra guía sobre la paradoja legal constitucional"
+      },
+      "caption": "Marco Legal 📜 La paradoja constitucional del homeschooling en España explicada por especialista en educación legal #HomeschoolingEspaña #LegalidadEducativa #Constitución",
+      "background_videos": {
+        "bg1": "C:\\Users\\Sam\\Desktop\\Brolls Violeta\\IMG_0824.mov",
+        "bg2": "C:\\Users\\Sam\\Desktop\\Brolls Violeta\\IMG_0966.mov"
+      }
+    },
+    {
+      "id": "violeta-002-documentos",
+      "title": "3 documentos que te salvarán ante una inspección",
+      "template": "asfa-t1",
+      "sequences": {
+        "hook": "3 documentos que te salvarán ante una inspección",
+        "problem": "Muchas familias llegan a inspección sin preparación. No documentan su proceso educativo.",
+        "solution": "PI, Portafolio de Evidencias y Dossier Informativo son el escudo legal que necesitas. Estos documentos impresionan a jueces.",
+        "cta": "Consulta plantillas gratuitas de estos documentos esenciales"
+      },
+      "caption": "Defensa Legal ⚖️ Los 3 documentos esenciales que toda familia homeschooler debe tener listos #DocumentaciónLegal #HomeschoolingDefensa #PlantillasGratis",
+      "background_videos": {
+        "bg1": "C:\\Users\\Sam\\Desktop\\Brolls Violeta\\IMG_0966.mov",
+        "bg2": "C:\\Users\\Sam\\Desktop\\Brolls Violeta\\IMG_1145.mov"
+      }
+    },
+    {
+      "id": "violeta-003-absentismo",
+      "title": "Servicios Sociales acaba de contactarte",
+      "template": "asfa-t1",
+      "sequences": {
+        "hook": "Servicios Sociales acaba de contactarte ¿Qué haces ahora?",
+        "problem": "La mayoría de familias responden emocionalmente en lugar de estratégicamente en el primer contacto.",
+        "solution": "Responsabilidad, documentación y transparencia. Estas son tus mejores herramientas de defensa ante autoridades.",
+        "cta": "Descarga el checklist de preparación para el primer contacto oficial"
+      },
+      "caption": "Protección Defensiva 🛡️ Cómo responder ante el primer contacto de Servicios Sociales o inspección educativa #EstrategiaLegal #AbsentismoEscolar #FamiliasPreparadas",
+      "background_videos": {
+        "bg1": "C:\\Users\\Sam\\Desktop\\Brolls Violeta\\IMG_1145.mov",
+        "bg2": "C:\\Users\\Sam\\Desktop\\Brolls Violeta\\IMG_1208.mov"
+      }
+    },
+    {
+      "id": "violeta-004-titulacion",
+      "title": "Opciones de titulación oficial sin colegio",
+      "template": "asfa-t1",
+      "sequences": {
+        "hook": "Quiero un título oficial ¿Se puede sin haber ido al colegio?",
+        "problem": "Las opciones parecen limitadas: exámenes libres a los 18, mayores de 25, escuelas extranjeras...",
+        "solution": "Hay 4 vías legales y viables para obtener título oficial sin colegio. Todas están respaldadas por jurisprudencia.",
+        "cta": "Descubre las 4 vías legales de titulación antes de los 18 años"
+      },
+      "caption": "Futuro Académico 🎓 Opciones reales de titulación oficial para estudiantes en educación en casa #TitulaciónOficial #FuturoAcadémico #HomeschoolingLegal",
+      "background_videos": {
+        "bg1": "C:\\Users\\Sam\\Desktop\\Brolls Violeta\\IMG_1208.mov",
+        "bg2": "C:\\Users\\Sam\\Desktop\\Brolls Violeta\\IMG_0824.mov"
+      }
+    }
+  ],
+  "render_command": "npm run remotion -- render src/index.ts Main out/[VIDEO_ID].mp4 --props='{\"templateId\":\"asfa-t1\",\"sequences\":{SEQUENCES}}' --codec=h264 --audio-codec=aac",
+  "videos_uploaded_to_r2": {
+    "IMG_0824.mov": "https://pub-dcda5e2385b04f69b0a547a08b454cc2.r2.dev/background_videos/IMG_0824.mov",
+    "IMG_0966.mov": "https://pub-dcda5e2385b04f69b0a547a08b454cc2.r2.dev/background_videos/IMG_0966.mov",
+    "IMG_1145.mov": "https://pub-dcda5e2385b04f69b0a547a08b454cc2.r2.dev/background_videos/IMG_1145.mov",
+    "IMG_1208.mov": "https://pub-dcda5e2385b04f69b0a547a08b454cc2.r2.dev/background_videos/IMG_1208.mov"
+  },
+  "files_generated": {
+    "render_script": "render-complete.sh",
+    "content_data": "violeta-content.json",
+    "template_updated": "src/templates/ASFA-T1.tsx"
+  }
+}

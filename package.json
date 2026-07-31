@@ -24,6 +24,7 @@
   "scripts": {
     "start": "tsx src/main.ts",
     "dev": "tsx src/dev.ts",
+    "render:manual": "tsx src/manual-render.ts",
     "build": "tsc",
     "remotion": "remotion",
     "format": "prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json}\"",

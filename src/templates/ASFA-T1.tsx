@@ -141,9 +141,9 @@ const SmartVideo: React.FC<{
 
 export const ASFAT1: React.FC<ASFAT1Props> = ({
   sequences,
-  bg1Url = staticFile("background_videos/astro-background-video-1.mp4"),
-  bg2Url = staticFile("background_videos/astro-background-video-2.mp4"),
-  musicUrl = staticFile("background_music/astro-background-music-1.mp3"),
+  bg1Url,
+  bg2Url,
+  musicUrl,
   video1Duration = 0,
   video2Duration = 0,
 }) => {
@@ -162,9 +162,10 @@ export const ASFAT1: React.FC<ASFAT1Props> = ({
   const fill1 = t2;
   const fill2 = durationInFrames - t2;
 
-  const bg1 = bg1Url;
-  const bg2 = bg2Url;
-  const music = musicUrl;
+  // Use provided URLs or fallback to staticFile defaults
+  const bg1 = bg1Url || staticFile("background_videos/astro-background-video-1.mp4");
+  const bg2 = bg2Url || staticFile("background_videos/astro-background-video-2.mp4");
+  const music = musicUrl || staticFile("background_music/astro-background-music-1.mp3");
 
   return (
     <AbsoluteFill>
